@@ -2,39 +2,49 @@
 // 1. CONFIGURACIÓN (EDITA AQUÍ)
 // =====================================================
 const CONFIG = {
-  telefono: "6621015611",       // 52 + 1 + 10 dígitos (cambiar por el real)
+  telefono: "5216621015611",       // 52 + 1 + 10 dígitos (cambiar por el real)
   nombre: "La Pizzería",
   tiempoEstimado: "45 - 60 min",
   zonas: [
     { id: "centro", nombre: "Centro", costo: 0 },
-    { id: "norte",  nombre: "Norte / Poniente",  costo: 60 },
-    { id: "sur",    nombre: "Sur",   costo: 0 }
+    { id: "norte", nombre: "Norte / Poniente", costo: 60 },
+    { id: "sur", nombre: "Sur", costo: 0 }
   ],
   pagos: ["Efectivo al recibir", "Transferencia bancaria", "Tarjeta (llevar terminal)"]
 };
 
 const TAMANOS = [
-  { id: "chica",  nombre: "Chica",  medida: "30 cm",      precio: 110 },
-  { id: "grande", nombre: "Grande", medida: "40 cm",      precio: 140 },
-  { id: "jumbo",  nombre: "Jumbo",  medida: "47 × 35 cm", precio: 210 }
+  { id: "chica", nombre: "Chica", medida: "30 cm", precio: 110 },
+  { id: "grande", nombre: "Grande", medida: "40 cm", precio: 140 },
+  { id: "jumbo", nombre: "Jumbo", medida: "47 × 35 cm", precio: 210 }
 ];
 
 const MENU_PIZZAS = [
-  { id: "pepperoni", nombre: "Pepperoni", tag: "Clásica",
+  {
+    id: "pepperoni", nombre: "Pepperoni", tag: "Clásica",
     ingredientes: "Queso mozzarella y abundante pepperoni dorado.",
-    imagen: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80" },
-  { id: "carnes-frias", nombre: "Carnes Frías", tag: "⭐ La más pedida",
+    imagen: "https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "carnes-frias", nombre: "Carnes Frías", tag: "⭐ La más pedida",
     ingredientes: "Queso, jamón, tocino crujiente y salchicha.",
-    imagen: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" },
-  { id: "hawaiana", nombre: "Hawaiana", tag: "Dulce y salada",
+    imagen: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "hawaiana", nombre: "Hawaiana", tag: "Dulce y salada",
     ingredientes: "Queso, jamón, piña dulce y cereza.",
-    imagen: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" },
-  { id: "mexicana", nombre: "Mexicana", tag: "🌶️ Con picante",
+    imagen: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "mexicana", nombre: "Mexicana", tag: "🌶️ Con picante",
     ingredientes: "Queso, chorizo, jalapeño, cebolla y frijol.",
-    imagen: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80" },
-  { id: "italiana", nombre: "Italiana", tag: "Especialidad",
+    imagen: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "italiana", nombre: "Italiana", tag: "Especialidad",
     ingredientes: "Queso, jamón, pimientos, aceitunas negras y cebolla.",
-    imagen: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" }
+    imagen: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80"
+  }
 ];
 
 // =====================================================
@@ -46,7 +56,7 @@ const money = n => "$" + Number(n).toLocaleString("es-MX");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }
-function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 
 let cart = load("pizzeria_cart_v3", []);   // [{key, nombre, sizeId, sizeNombre, medida, precio, qty}]
 let cliente = load("pizzeria_cliente_v3", {});
@@ -84,13 +94,13 @@ function renderMenu() {
         <p>${esc(p.ingredientes)}</p>
         <div class="size-btns">
           ${TAMANOS.map(t => {
-            const q = qtyInCart(p.id, t.id);
-            return `<button class="size-btn ${q ? "has" : ""}" data-pizza="${p.id}" data-size="${t.id}" aria-label="Agregar ${esc(p.nombre)} ${t.nombre} por ${t.precio} pesos">
+    const q = qtyInCart(p.id, t.id);
+    return `<button class="size-btn ${q ? "has" : ""}" data-pizza="${p.id}" data-size="${t.id}" aria-label="Agregar ${esc(p.nombre)} ${t.nombre} por ${t.precio} pesos">
               ${q ? `<i class="size-count">${q}</i>` : ""}
               <span class="sb-name">${t.nombre}</span>
               <span class="sb-price">${money(t.precio)}</span>
             </button>`;
-          }).join("")}
+  }).join("")}
         </div>
       </div>
     </article>
