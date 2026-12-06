@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#D62E1F" />
+  <meta name="description" content="Pizzas caseras a domicilio, horneadas al momento. Arma tu pedido y confírmalo por WhatsApp." />
+  <title>La Pizzería | Pizza casera a domicilio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="topbar">
+    <div class="container topbar-in">
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <span class="brand-logo">🍕</span>
+        <span class="brand-title">La Pizzería</span>
+      </a>
+      <button id="btn-open-cart" class="btn-cart" aria-label="Abrir mi pedido">
+        🛒 <span>Mi pedido</span> <span id="nav-badge" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- Portada -->
+    <section class="hero">
+      <div class="container hero-in">
+        <div class="hero-text">
+          <span class="hero-pill">Hecha en casa, horneada al momento</span>
+          <h1>Pizza casera <em>a tu puerta</em></h1>
+          <p>Cada pizza se prepara cuando tú la pides. Sin prisas, sin recalentados.</p>
+          <a href="#menu" class="btn-main">Ver el menú 👇</a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="">
+          <span class="sticker">Desde<strong id="hero-from">$110</strong></span>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,0 720,30 C960,60 1200,10 1440,32 L1440,60 L0,60 Z"/></svg>
+    </section>
+
+    <!-- Menú -->
+    <section id="menu" class="container menu-section">
+      <h2 class="title">Elige tu pizza</h2>
+      <div id="sizes-legend" class="sizes-legend"></div>
+      <div id="pizza-grid" class="pizza-grid"></div>
+      <p class="hint">¿Mitad y mitad o algo especial? Escríbelo en los comentarios al final de tu pedido.</p>
+    </section>
+
+    <!-- Cómo pedir -->
+    <section class="container how">
+      <div class="how-card">
+        <div><span>1</span><p><b>Elige</b> tus pizzas</p></div>
+        <div><span>2</span><p><b>Envía</b> el pedido por WhatsApp</p></div>
+        <div><span>3</span><p><b>Disfruta</b> tu pizza calientita</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-big">¿Dudas? Escríbenos 👇</p>
+    <a id="footer-wa" class="btn-wa-link" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <p class="footer-small">Hecho en casa con cariño · Entrega estimada <span id="eta-text">45 - 60 min</span></p>
+  </footer>
+
+  <!-- Carrito -->
+  <div id="cart-drawer" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 id="cart-title">Tu pedido</h3>
+        <button id="btn-close-cart" class="btn-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="drawer-content">
+        <div id="cart-items-container" class="cart-items-list"></div>
+
+        <form id="checkout-form" class="checkout hidden" novalidate>
+          <div class="seg" id="f-type">
+            <button type="button" data-type="domicilio" class="active">🛵 A domicilio</button>
+            <button type="button" data-type="recoger">🏠 Paso a recoger</button>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-name">Tu nombre</label>
+            <input id="cust-name" type="text" class="input" autocomplete="name" placeholder="Ej. Carlos Mendoza">
+            <small class="field-error" id="err-name"></small>
+          </div>
+
+          <div id="delivery-fields">
+            <div class="form-group">
+              <label for="cust-zone">Zona</label>
+              <select id="cust-zone" class="input"></select>
+              <small class="field-error" id="err-zone"></small>
+            </div>
+            <div class="form-group">
+              <label for="cust-address">Dirección (calle, número y colonia)</label>
+              <input id="cust-address" type="text" class="input" autocomplete="street-address" placeholder="Ej. Av. Reforma #124, Col. Centro">
+              <small class="field-error" id="err-address"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-payment">Forma de pago</label>
+            <select id="cust-payment" class="input"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-comments">Comentarios (opcional)</label>
+            <input id="cust-comments" type="text" maxlength="160" class="input" placeholder="Ej. Una mitad pepperoni, sin cebolla…">
+          </div>
+        </form>
+      </div>
+
+      <div id="cart-footer" class="drawer-footer hidden">
+        <div class="totals">
+          <div><span>Pizzas</span><span id="cart-subtotal">$0</span></div>
+          <div><span>Envío</span><span id="cart-shipping">$0</span></div>
+          <div class="grand"><span>Total</span><span id="cart-total">$0</span></div>
+        </div>
+        <button id="btn-send-whatsapp" class="btn-whatsapp">📲 Enviar pedido por WhatsApp</button>
+        <button id="btn-clear-cart" class="btn-link" type="button">Vaciar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra flotante -->
+  <div id="floating-bar" class="floating-bar hidden">
+    <button id="btn-float-cart" class="btn-floating">
+      <span class="floating-left"><span id="float-count" class="badge">0</span> Ver mi pedido</span>
+      <span id="float-total" class="floating-total">$0</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>
